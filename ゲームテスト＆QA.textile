@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/462430/168951836-d8edfd8f-cc82-468d-9c4c-233eaa5cda25.png)
+!{width:300px}https://user-images.githubusercontent.com/462430/168951836-d8edfd8f-cc82-468d-9c4c-233eaa5cda25.png!
 
 書籍の読書メモ
 なお、自分にとって明らかな部分や、情報が古いと感じた部分は飛ばしている。
