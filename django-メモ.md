@@ -32,6 +32,23 @@ $ python3 manage.py createsuperuser
 
 ## 開発
 
+### モデルの設定
+
+todoアプリのモデル記述例
+
+```python3
+from django.db import models
+
+# Create your models here.
+class Todo(models.Model):
+    title = models.CharField("タスク名", max_length=30)
+    description = models.TextField("詳細", blank=True)
+    deadline = models.DateField("締切")
+
+    def __str__(self):
+        return self.title
+```
+
 ### マイグレーション
 
 ```bash
@@ -39,3 +56,7 @@ $python3 manage.py migrate
 $python3 manage.py makemigrations <app name>
 ```
 
+## 参考URL
+
+* https://docs.djangoproject.com/ja/4.1/intro/tutorial01/
+* https://tech-diary.net/django-todo-tutorial/#index_id0
