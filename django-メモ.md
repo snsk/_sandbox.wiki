@@ -7,6 +7,22 @@ $ django-admin startproject <project name> .
 $ python3 manage.py startapp <app name>
 ```
 
+### アプリの登録
+
+<project name>/settings.py のINSTALLED_APPS/LANGUAGE_CODE/TIME_ZONEをそれぞれ編集
+
+```python
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    '<app name>.apps.<App name>Config' # 追加
+]
+```
+
 ### adminユーザの作成
 
 ```bash
