@@ -30,6 +30,18 @@ INSTALLED_APPS = [
 $ python3 manage.py createsuperuser
 ```
 
+### 管理画面にアプリを紐づけする
+
+/app name/admin.py
+
+```python
+from django.contrib import admin
+from .models import <AppClass>
+
+# Register your models here.
+admin.site.register(<AppClass>)
+```
+
 ## 開発
 
 ### モデルの設定
