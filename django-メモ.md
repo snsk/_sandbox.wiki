@@ -44,7 +44,7 @@ admin.site.register(<AppClass>)
 
 ## 開発
 
-### モデルの設定
+### モデルの記述
 
 todoアプリのモデル記述例
 
@@ -67,6 +67,16 @@ class Todo(models.Model):
 $python3 manage.py migrate 
 $python3 manage.py makemigrations <app name>
 ```
+
+
+djangoの基本的なアプリ開発は
+
+1. /app name/views.py でコントローラーを作成し、　　
+2. /app name/urls.pyでURLを紐づけて　　
+3. /app name/templates/app name/ 以下にテンプレートファイルを作成する
+
+という流れ
+
 
 ## 参考URL
 
