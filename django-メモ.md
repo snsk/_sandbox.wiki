@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     '<app name>.apps.<App name>Config' # 追加
 ]
 ```
+※startappでAppConfigを継承したAppnameConfigクラスが生成されるから apps. のあとは先頭大文字
 
 ### adminユーザの作成
 
