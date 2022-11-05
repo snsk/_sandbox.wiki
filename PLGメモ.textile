@@ -1,7 +1,7 @@
-h1. PLG プロダクト・レッド・グロース　メモ
-
 <img width="171" alt="image" src="https://user-images.githubusercontent.com/462430/200098129-7f61f632-98df-4d91-a277-a053a3214fb0.png">
 PLG　プロダクト・レッド・グロース「セールスがプロダクトを売る時代」から「プロダクトでプロダクトを売る時代」へ
+
+h1. 戦略をデザインしよう
 
 h2. PLGとは何か
 
