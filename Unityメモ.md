@@ -41,8 +41,8 @@ public class Player : MonoBehaviour
         Instantiate(tama, transform.position, Quaternion.identity);
     }
 ```
-
+prefabした tama をインスペクタで発生元に指定する。  
 `Instantiate(tama, transform.position, Quaternion.identity);`
-Instantiate でオブジェクト（クローン）を発生させる。第二引数が発生させる場所、第三引数が回転（向き）。　　
+Instantiate でオブジェクト（クローン）を発生させる。第二引数が発生させる場所、第三引数が回転（向き）。  
 `transform.position` はアタッチした先のオブジェクトの現在位置。  
-`Quaternion.identity`は、ワールドか、親の軸に揃える。
+`Quaternion.identity`は、ワールドか、親の軸に揃える。  
