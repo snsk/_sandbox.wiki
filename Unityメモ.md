@@ -30,6 +30,8 @@ Vector3オブジェクトは、void Update() 関数が完了したときに破�
     }
 ```
 
+SceneManager.LoadScene("CleerScene");　を呼ぶとその時点でコルーチンが破棄されてしまうので、yield の後に　SceneManager.LoadScene("CleerScene");　を呼ぶこと！
+
 ## 何かと衝突したときのイベントハンドラ
 
 ```c#
