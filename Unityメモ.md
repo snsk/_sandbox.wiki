@@ -1,6 +1,34 @@
 Unityのメモ
 
+## Objectを左右に動かす
 
+```c#
+    void Update()
+    {
+        transform.position = new Vector3(pos.x + Mathf.Sin(Time.time) * moveWidth, pos.y, pos.z);
+    }
+```
+
+Vector3で新しい位置を指定。x, y, z、x軸に対して、正弦波の時間を指定し、それに、指定幅を掛ける。  
+Vector3オブジェクトは、void Update() 関数が完了したときに破棄される。  
+
+## 敵とボスをすべて倒したら、0.8秒待って、次のシーンに遷移する
+
+```c#
+    void Update()
+    {
+        if (GameObject.FindWithTag("Enemy") == null && GameObject.FindWithTag("Boss") == null)
+        {
+            StartCoroutine(mywait());
+        }
+
+    }
+    private IEnumerator mywait() 
+    {
+        yield return new WaitForSecondsRealtime(0.8f);
+        SceneManager.LoadScene("CleerScene");
+    }
+```
 
 ## 何かと衝突したときのイベントハンドラ
 
