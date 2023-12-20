@@ -1,5 +1,71 @@
 Unityのメモ
 
+## キーボードで選択できるメニュー
+
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class SelectMenu : MonoBehaviour
+{
+    public Button[] buttons; // UI Buttonの配列
+    private int currentButtonIndex = 0;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {        // 矢印キー上下でボタンを移動
+
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            SelectPreviousButton();
+            Debug.Log("PressUp");
+        }
+        else if (Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            SelectNextButton();
+            Debug.Log("PressDown");
+        }
+    }
+    public void ReStartGame()
+    {
+        SceneManager.LoadScene("SampleScene");
+    }
+    public void EndGame()
+    {
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #else
+	    Application.Quit();
+        #endif
+    }
+    private void SelectNextButton()
+    {
+        buttons[currentButtonIndex].Select();
+        currentButtonIndex = (currentButtonIndex + 1) % buttons.Length;
+        Debug.Log("Selected Button Index: " + currentButtonIndex);
+    }
+
+    private void SelectPreviousButton()
+    {
+        buttons[currentButtonIndex].Select();
+        currentButtonIndex = (currentButtonIndex - 1 + buttons.Length) % buttons.Length;
+        Debug.Log("Selected Button Index: " + currentButtonIndex);
+    }
+
+}
+```
+
+このスクリプトをアタッチした先のオブジェクトで、UIボタンを　public Button[] buttons;  この配列に設定しておく
+
 ## Objectを左右に動かす
 
 ```c#
