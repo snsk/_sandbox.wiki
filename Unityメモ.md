@@ -1,5 +1,28 @@
 Unityのメモ
 
+## ランダムな周期的処理や、ヒット時の色替えをコルーチンで実装する
+
+```c#
+   private IEnumerator flashColorRedOnCollisionEnter()//プレーヤーの弾が当たったときに一瞬赤くするイベント
+   {
+       Color baseColor = GetComponent<Renderer>().material.color;
+       GetComponent<Renderer>().material.color = Color.red;
+       yield return new WaitForSecondsRealtime(0.08f);
+       GetComponent<Renderer>().material.color = baseColor;
+   }
+
+   private IEnumerator bossTamaShot()//ランダム周期でボスが弾を撃つ
+   {
+       while(true) { 
+           float shortDuration = Random.Range(0.05f, 1.5f);
+           yield return new WaitForSecondsRealtime(shortDuration);
+           Instantiate(enemyTama, transform.position + Vector3.back * 4f, Quaternion.identity);
+       }
+   }
+```
+
+後者はUpdateでもできるかも。
+
 ## ゲーム内でデータを共有する
 
 1. ScriptableObject を定義する
