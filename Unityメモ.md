@@ -1,5 +1,55 @@
 Unityのメモ
 
+## ゲーム内でデータを共有する
+
+1. ScriptableObject を定義する
+2. アセットで create->Create ParameterTable としてデータオブジェクトを作る（GameDataなど任意の名前）
+3. 利用先のシーンでスクリプトがアタッチされているオブジェクトに、データオブジェクトをアタッチする
+4. public ParameterTable gameData; として、gameDataを利用する。3を忘れていると NullReferenceになる
+
+※Canvasの子要素にあるTMPにデータを読み込もうとして、TMPがアタッチされておらず、同じくNullReferenceになるエラーを経験
+
+ScriptableObjectの定義
+```c#
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "MyGame/Create ParameterTable", fileName = "ParameterTable")]
+public class ParameterTable : ScriptableObject
+{
+    public string EndScreenString = "Game Clear";
+    public int score = 0;
+}
+```
+
+利用側
+```c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class TextScript : MonoBehaviour
+{
+    public TextMeshPro textObject;
+    public static int score = 0;
+    public ParameterTable gameData;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        score = 0;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        textObject.text = "Score:" + score;
+        gameData.score = score;
+
+    }
+}
+```
+
 ## キーボードで選択できるメニュー
 
 ```c#
