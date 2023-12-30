@@ -162,7 +162,7 @@ public class SelectMenu : MonoBehaviour
 
 このスクリプトをアタッチした先のオブジェクトで、UIボタンを　public Button[] buttons;  この配列に設定しておく
 
-## 矢印キーで左右に動かす。少し傾かせる。
+## Objectを矢印キーで左右に動かす。少し傾かせる。
 
 ```cs
         if (Input.GetKey(KeyCode.RightArrow))
@@ -179,7 +179,7 @@ public class SelectMenu : MonoBehaviour
         }
 ```
 
-## Objectを左右に動かす
+## Objectを自動で周期的に左右に動かす
 
 ```c#
     void Update()
