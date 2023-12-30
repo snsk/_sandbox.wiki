@@ -162,6 +162,23 @@ public class SelectMenu : MonoBehaviour
 
 このスクリプトをアタッチした先のオブジェクトで、UIボタンを　public Button[] buttons;  この配列に設定しておく
 
+## 矢印キーで左右に動かす。少し傾かせる。
+
+```cs
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            transform.position += Vector3.right * 0.02f;
+            // 右に傾ける
+            transform.rotation = Quaternion.Euler(0, 0, -10);
+        }
+        else if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            transform.position += Vector3.left * 0.02f;
+            // 左に傾ける
+            transform.rotation = Quaternion.Euler(0, 0, 10);
+        }
+```
+
 ## Objectを左右に動かす
 
 ```c#
