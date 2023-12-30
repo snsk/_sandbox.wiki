@@ -1,5 +1,28 @@
 Unityのメモ
 
+## タイマー処理
+
+Time.deltaTime は直前のフレームと現在のフレームの間で経過した時間を秒で返す。
+```cs
+    private float timer;
+    private float timeLimit = 1f; //1秒おき
+```
+
+`timer += Time.deltaTime` でtimerに経過時間がたまっていく。`if(timer > timeLimit)` で N秒おき を表現できる
+
+```cs
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if(timer > timeLimit)
+        {
+            timer = 0;
+            Debug.Log("1sec!");
+        }
+    }
+```
+
 ## ランダムな周期的処理や、ヒット時の色替えをコルーチンで実装する
 
 ```c#
