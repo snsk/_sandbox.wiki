@@ -22,7 +22,7 @@ StaterAssetをImportして、"Tools > Starter Assets > Reset Third Person Contro
 * シーンのデフォルトのMain Camera を非アクティブにする
 * Assets→StarterAssets→ThirdPersonController→Prefab のMainCamera.prefab をhierarchyに配置する
 
-以上でWASDでの移動、マウスでのカメラ移動など一通りのことができるようになる。
+以上でWASDでの移動、マウスでのカメラ移動など一通りのことができるようになる。  
 参考：【Standard Assetsが使えない!】Third Person Character Controller でキャラクターを動かす | 在宅プログラマーの迷走記 https://home-programming.com/2023/03/07/unitythirdpersoncc/
 
 
