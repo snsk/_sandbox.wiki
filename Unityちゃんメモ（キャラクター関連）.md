@@ -44,3 +44,8 @@ StaterAssetのPlayerArmatureから各種コンポーネントを移植して、�
 * ヒエラルキーの「PlayerFollowCmera」をUnpackする
 * 「PlayerFollowCmera」のインスペクタの「CinemachineVirtualCamera > Follow」を、移植先の「LookPos」に変更する（カメラが移植先に追従する）
 * 「PlayerFollowCmera」の肩越し度合い→Inspectorの「Body > Shoulder Offset」の座標を指定
+
+### ジャンプがおかしいとき
+
+* 移植先のインスペクタの「Third Person Controller (Script) > Grounded Offset」の値を調整する（球体の半径「Grounded Radius」と同じ「0.28」とする、など）
+* 必要に応じて、Character Controller のカプセルの形状も調整する
