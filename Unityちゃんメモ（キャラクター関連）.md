@@ -40,7 +40,7 @@ StaterAssetのPlayerArmatureから各種コンポーネントを移植して、�
 
 * 移植先のインスペクタの「Animator > Controller」をProjectの「StarterAssets > ThirdPersonController > Character > Animations > StarterAssetsThirdPerson」に変更
 * 移植先のインスペクタの「Player Input > Actions」をProjectの「StarterAssets > InputSystem > StarterAssets」に変更
-* 移植先のインスペクタの「Third Person Controller (Script) > Cinemachine Camera」をProjectの「unitychan_dynamic > LookPos」に変更
+* 移植先のインスペクタの「Third Person Controller (Script) > Cinemachine Camera」をProjectの「移植先> LookPos」に変更
 * ヒエラルキーの「PlayerFollowCmera」をUnpackする
 * 「PlayerFollowCmera」のインスペクタの「CinemachineVirtualCamera > Follow」を、移植先の「LookPos」に変更する（カメラが移植先に追従する）
 * 「PlayerFollowCmera」の肩越し度合い→Inspectorの「Body > Shoulder Offset」の座標を指定
