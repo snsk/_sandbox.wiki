@@ -25,4 +25,22 @@ StaterAssetをImportして、"Tools > Starter Assets > Reset Third Person Contro
 以上でWASDでの移動、マウスでのカメラ移動など一通りのことができるようになる。  
 参考：【Standard Assetsが使えない!】Third Person Character Controller でキャラクターを動かす | 在宅プログラマーの迷走記 https://home-programming.com/2023/03/07/unitythirdpersoncc/
 
+## PlayerArmatureからコンポーネントを移植する
 
+StaterAssetのPlayerArmatureから各種コンポーネントを移植して、別のキャラクター（移植先）を動作させる。
+
+* さまざまな変更を行うため、PlayerArmatureと別のキャラクターは、Unpackして元データに影響を与えないようにする
+* PlayerArmatureの以下のコンポーネントを移植先にコピペする（インスペクタの三点リーダーからコピーもペーストも可能）
+    * Character Controller
+    * Third Person Controller (Script)
+    * Basic Rigid Body Push (Script)
+    * Starter Assets Inputs (Script)
+    * Player Input
+* 必要に応じてPlayerArmatureのPlayerタグを外し、動かしたいキャラクターのほうにPlayerタグを設定する
+
+* 移植先のインスペクタの「Animator > Controller」をProjectの「StarterAssets > ThirdPersonController > Character > Animations > StarterAssetsThirdPerson」に変更
+* 移植先のインスペクタの「Player Input > Actions」をProjectの「StarterAssets > InputSystem > StarterAssets」に変更
+* 移植先のインスペクタの「Third Person Controller (Script) > Cinemachine Camera」をProjectの「unitychan_dynamic > LookPos」に変更
+* ヒエラルキーの「PlayerFollowCmera」をUnpackする
+* 「PlayerFollowCmera」のインスペクタの「CinemachineVirtualCamera > Follow」を、移植先の「LookPos」に変更する（カメラが移植先に追従する）
+* 「PlayerFollowCmera」の肩越し度合い→Inspectorの「Body > Shoulder Offset」の座標を指定
