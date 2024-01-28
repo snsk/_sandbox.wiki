@@ -12,11 +12,29 @@ Unityのキャラクター関連メモ
     private Vector3 moveForword;
 ```
 
-Update()でキー入力をキャッチ
+Update()でキー入力をキャッチ  
+GetAxisRawで入力の縦横を -1 から　1 の範囲で取得。  
+キー入力でアニメーションをON、キーを話すとOFF
 
 ```cs
         inputHorizontal = Input.GetAxisRaw("Horizontal");
         inputVertical = Input.GetAxisRaw("Vertical");
+
+        if (inputHorizontal != 0 || inputVertical != 0)
+        {
+            animator.SetBool("Run", true);
+        }
+
+        if (Input.GetKey(KeyCode.Space))
+        {
+            animator.SetBool("Attack", true);
+        }
+
+        if (Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.DownArrow) || Input.GetKeyUp(KeyCode.RightArrow) || Input.GetKeyUp(KeyCode.LeftArrow) || Input.GetKeyUp(KeyCode.Space))
+        {
+            animator.SetBool("Run", false);
+            animator.SetBool("Attack", false);
+        }
 ```
 
 FixedUpdate()で移動、向きの変更、カメラ方向に前を向く
@@ -31,6 +49,27 @@ FixedUpdate()で移動、向きの変更、カメラ方向に前を向く
             transform.rotation = Quaternion.LookRotation(moveForword);
         }
 ```
+
+```
+cameraForword = Vector3.Scale(Camera.main.transform.forward, new Vector3(1, 0, 1)).normalized;
+```
+カメラの前方向を取得し、y軸の成分を0にして平面化（地面に対して平行な方向）し、正規化（長さを1にする）する
+
+```
+moveForword = cameraForword * inputVertical + Camera.main.transform.right * inputHorizontal;
+```
+カメラの前方向と右方向を使って、プレイヤーの入力に応じた移動方向を計算
+
+```
+rigidBody.velocity = moveForword * speed + new Vector3(0, rigidBody.velocity.y, 0);
+```
+計算された移動方向に速度を乗算し、キャラクターの物理的な速度（rigidBody）に適用する。y軸の速度は変更されない（重力の影響を保持するため
+velocityを直接変更するのは、物理計算が適用されないため、推奨されない
+
+```
+if(moveForword != Vector3.zero) { transform.rotation = Quaternion.LookRotation(moveForword); }
+```
+移動方向が0ベクトルでない場合、キャラクターをその方向に向ける。Quaternion.LookRotationは、指定された方向を向くように回転を生成する。
 
 ## Unityちゃんのダウンロード
 
