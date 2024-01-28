@@ -1,5 +1,37 @@
 Unityのキャラクター関連メモ
 
+## サードパーソンのキャラクター移動（空間固定、X軸カメラ移動、カメラの向きにフォワード）
+
+宣言
+
+```cs
+    public float speed = 10f;
+    private float inputHorizontal;
+    private float inputVertical;
+    private Vector3 cameraForword;
+    private Vector3 moveForword;
+```
+
+Update()でキー入力をキャッチ
+
+```cs
+        inputHorizontal = Input.GetAxisRaw("Horizontal");
+        inputVertical = Input.GetAxisRaw("Vertical");
+```
+
+FixedUpdate()で移動、向きの変更、カメラ方向に前を向く
+
+```cs
+        cameraForword = Vector3.Scale(Camera.main.transform.forward, new Vector3(1, 0, 1)).normalized;
+        moveForword = cameraForword * inputVertical + Camera.main.transform.right * inputHorizontal;
+        rigidBody.velocity = moveForword * speed + new Vector3(0, rigidBody.velocity.y, 0);
+
+        if(moveForword != Vector3.zero) 
+        {
+            transform.rotation = Quaternion.LookRotation(moveForword);
+        }
+```
+
 ## Unityちゃんのダウンロード
 
 https://unity-chan.com/download/index.php
