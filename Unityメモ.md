@@ -1,5 +1,15 @@
 Unityのメモ
 
+## TMPの位置をカメラからみて固定する
+
+Canvasを Main Camera の子要素に指定して、RenderModeを Screen Space - Camera にして、Render CameraにMainCameraを指定  
+子要素のTMP TextのRect Transformで、左上など任意の位置を指定
+
+## TMPを常に最前面に表示する
+
+TMPはオブジェクトであるため、そのまま描画するとカメラ位置によってほかのオブジェクトに埋もれてしまう。  
+shaderを `Distance Field Overlay` に指定すると、常に最前面に表示される。
+
 ## タイマー処理
 
 Time.deltaTime は直前のフレームと現在のフレームの間で経過した時間を秒で返す。
