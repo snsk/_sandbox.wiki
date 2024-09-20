@@ -1,5 +1,39 @@
 Unityのメモ
 
+## プレーヤー位置からボールを放り投げる
+
+```cs
+using UnityEngine;
+
+public class BallSpawner : MonoBehaviour
+{
+    public GameObject spherePrefab; // 放り投げる球のプレハブ
+    public float throwForce = 10f; // 投げる力
+    public float upwardAngle = 30f; // 上方向への角度
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0)) // 左クリック
+        {
+            // プレイヤーの位置とカメラの前方向を取得
+            Vector3 playerPosition = transform.position;
+            Vector3 throwDirection = Camera.main.transform.forward;
+
+            // 上方向のベクトルを計算
+            Vector3 upwardDirection = Quaternion.AngleAxis(upwardAngle, Camera.main.transform.right) * throwDirection;
+
+            // 球を生成
+            GameObject sphere = Instantiate(spherePrefab, playerPosition, Quaternion.identity);
+
+            // 球に力を加える
+            Rigidbody rb = sphere.GetComponent<Rigidbody>();
+            rb.AddForce(upwardDirection * throwForce, ForceMode.Impulse);
+        }
+    }
+}
+
+```
+
 ## TMPの位置をカメラからみて固定する
 
 Canvasを Main Camera の子要素に指定して、RenderModeを Screen Space - Camera にして、Render CameraにMainCameraを指定  
