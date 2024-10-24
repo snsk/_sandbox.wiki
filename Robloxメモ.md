@@ -37,3 +37,6 @@ end
 --ゴールの土台にTouchedイベントハンドラを登録
 goalBase.Touched:Connect(onTouch)
 ```
+
+## 参考
+* https://note.com/sskr2022/n/nbe41a904df95#8a4204ed-67fa-4e4d-8476-20901b4c919a
