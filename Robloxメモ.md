@@ -1,3 +1,22 @@
+## プレイヤーの参加時、リスポーン時に向きを指定する
+
+humanoidRootPart.CFrame　の角度を指定する
+
+```lua
+-- プレイヤーがゲームに参加したとき
+game.Players.PlayerAdded:Connect(function(player)
+	-- キャラクターがリスポーンしたとき
+	player.CharacterAdded:Connect(function(character)
+		-- キャラクターのHumanoidRootPartを取得
+		local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+		print("resporn!!")
+		-- 向きを指定（例：0, 90度, 0の方向を向く）
+		humanoidRootPart.CFrame = CFrame.new(humanoidRootPart.Position) * CFrame.Angles(0, math.rad(0), 0)
+	end)
+end)
+
+```
+
 ## LocalScriptで実行しているのに、OnClientEvent can only be used on the client と言われる
 
 LocalScript の RunContextの設定がLegacyになっている場合がある。これをClientに変更する。この設定によって、スクリプトがクライアントサイドで確実に実行される
