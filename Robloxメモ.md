@@ -1,0 +1,39 @@
+## ゴールに触れたらプレーヤーをリスポーンする
+
+```lua
+--Workspaceからゴールの土台部分のオブジェクトを取得する
+local Workspace = game:GetService("Workspace")
+local goalBase = Workspace.Base
+local debounce = false  -- デバウンス状態を追跡する変数
+
+function respawnPlayer(player)
+	-- プレイヤーの現在のCharacterを取得
+	local character = player.Character
+
+	-- Characterが存在する場合は削除
+	if character then
+		character:Destroy()
+	end
+
+	-- 新しいCharacterが自動的に生成されるのを待つ
+	player:LoadCharacter()
+end
+
+
+
+--ゴールの土台に何かが触れた時のイベント処理
+local function onTouch(otherPart)
+	--ゴールの土台に触れたのがPlayerだったらメッセージを出す
+	local player = game.Players:GetPlayerFromCharacter(otherPart.Parent)
+	if player and not debounce then
+		debounce = true  -- デバウンスを有効にする
+		print(player.Name .. " touched the goal!")
+		wait(2)  -- 2秒間デバウンスを有効にする
+		respawnPlayer(player)
+		debounce = false
+	end
+end
+
+--ゴールの土台にTouchedイベントハンドラを登録
+goalBase.Touched:Connect(onTouch)
+```
