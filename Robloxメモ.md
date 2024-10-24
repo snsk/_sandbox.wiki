@@ -1,3 +1,7 @@
+## LocalScriptで実行しているのに、OnClientEvent can only be used on the client と言われる
+
+LocalScript の RunContextの設定がLegacyになっている場合がある。これをClientに変更する。この設定によって、スクリプトがクライアントサイドで確実に実行される
+
 ## ゴールに触れたらプレーヤーをリスポーンする
 
 ```lua
