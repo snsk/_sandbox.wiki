@@ -1,3 +1,14 @@
+## 通信モデル
+
+* サーバー、クライアント間で一方向のもの、基本的に `RemoteEvent` を使う  
+    * クライアント → サーバー 
+        * クライアント側 `ReplicatedStorage`と、`RemoteEvent`を取得して、`RemoteEvent.FireServer(args)` で発火して
+        * サーバー側 `RemoteEvent.OnServerEvent:Connect(function(player, args))` で受け取る
+    * サーバー → クライアント
+    * サーバー → 全クライアント
+* サーバー、クライアント間で双方向のもの、基本的に `RemoteFunction` を使う  
+
+
 ## プレイヤーの参加時、リスポーン時に向きを指定する
 
 humanoidRootPart.CFrame　の角度を指定する
